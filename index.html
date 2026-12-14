@@ -176,8 +176,13 @@
 
       <!-- Pull Combo & Boss HP Bar (below egg pill when active) -->
       <div class="flex items-center justify-between px-1 mt-6">
-        <div id="hud-pull-badge" class="hidden cartoon-border-sm bg-cyan-300 text-[#292f22] px-2 py-0.5 rounded-lg text-[10px] font-extrabold">
-          ⏪ PULL x0
+        <div class="flex items-center gap-1">
+          <div id="hud-crawler-badge" class="hidden cartoon-border-sm bg-gradient-to-r from-amber-300 to-rose-400 text-[#292f22] px-2 py-0.5 rounded-lg text-[10px] font-black">
+            ⚔️ F1/6
+          </div>
+          <div id="hud-pull-badge" class="hidden cartoon-border-sm bg-cyan-300 text-[#292f22] px-2 py-0.5 rounded-lg text-[10px] font-extrabold">
+            ⏪ PULL x0
+          </div>
         </div>
         <div id="boss-hp-container" class="hidden flex-1 max-w-[230px] ml-auto">
           <div class="cartoon-border-sm bg-red-950/90 rounded-lg px-2 py-0.5">
@@ -350,6 +355,10 @@
             <div id="skins-blades-grid" class="grid grid-cols-2 gap-1.5"></div>
           </div>
           <div>
+            <div class="text-[11px] font-black text-fuchsia-300 mb-1">✨ CRITTER AURAS</div>
+            <div id="skins-auras-grid" class="grid grid-cols-2 gap-1.5"></div>
+          </div>
+          <div>
             <div class="text-[11px] font-black text-lime-300 mb-1">🚐 CAMPER VAN SKINS</div>
             <div id="skins-vans-grid" class="grid grid-cols-2 gap-1.5"></div>
           </div>
@@ -380,7 +389,7 @@
         </div>
 
         <div class="grid grid-cols-2 gap-1.5">
-          <button id="adm-unlock-all" class="cartoon-btn bg-emerald-600 text-white py-1.5 rounded-xl font-extrabold text-[11px]">🔓 Unlock All 20</button>
+          <button id="adm-unlock-all" class="cartoon-btn bg-emerald-600 text-white py-1.5 rounded-xl font-extrabold text-[11px]">🔓 Unlock All 30</button>
           <button id="adm-unlock-skins" class="cartoon-btn bg-teal-500 text-[#292f22] py-1.5 rounded-xl font-extrabold text-[11px]">🎨 Unlock All Skins</button>
           <button id="adm-spawn-lv5" class="cartoon-btn bg-sky-500 text-[#292f22] py-1.5 rounded-xl font-extrabold text-[11px]">⚡ Spawn Lv.5</button>
           <button id="adm-clear-wave" class="cartoon-btn bg-lime-500 text-[#292f22] py-1.5 rounded-xl font-extrabold text-[11px]">💥 Clear Wave</button>
@@ -418,7 +427,7 @@
       <div id="choice-cards" class="flex flex-col gap-2 w-full max-w-[380px]"></div>
     </div>
 
-    <!-- Level Select Modal (20 Levels + Endless) -->
+    <!-- Level Select Modal (30 Levels + Endless + Slop Crawler) -->
     <div id="modal-levels" class="absolute inset-0 z-50 bg-black/85 backdrop-blur-xs flex flex-col items-center justify-center p-2.5">
       <div class="cartoon-border bg-[#fef9e7] w-full max-w-[410px] rounded-3xl p-3 flex flex-col max-h-[94%]">
         <div class="flex items-center justify-between gap-1 mb-2">
@@ -426,7 +435,7 @@
             <div class="inline-block bg-gradient-to-r from-emerald-500 via-lime-500 to-amber-400 cartoon-border-sm px-2.5 py-0.5 rounded-xl">
               <h1 class="text-base font-extrabold text-white text-outline tracking-wide">SWARM OF SLOP</h1>
             </div>
-            <p class="text-[10px] font-bold text-[#6c5933] mt-0.5">20 Levels • Slop Pass • Cosmetics • Zuma Pull</p>
+            <p class="text-[10px] font-bold text-[#6c5933] mt-0.5">30 Levels • Slop Crawler • Pro Tech • Zuma Pull</p>
           </div>
           <button id="btn-unlock-all" class="cartoon-btn bg-purple-600 text-white px-2 py-1 rounded-xl font-extrabold text-[10px]">
             🔓 Unlock All
@@ -436,10 +445,13 @@
         <div id="level-grid" class="grid grid-cols-2 gap-1.5 overflow-y-auto pr-1 py-1 flex-1"></div>
 
         <div class="mt-2 flex items-center gap-1.5">
-          <button id="btn-endless" class="cartoon-btn flex-1 bg-gradient-to-r from-indigo-600 to-purple-700 text-white py-2 rounded-xl font-extrabold text-xs">
-            ♾️ Endless Siege Mode
+          <button id="btn-crawler" class="cartoon-btn flex-1 bg-gradient-to-r from-rose-600 via-orange-500 to-amber-500 text-white py-2 rounded-xl font-black text-xs">
+            ⚔️ Slop Crawler
           </button>
-          <button id="btn-close-levels" class="hidden cartoon-btn bg-gray-200 text-[#292f22] px-3 py-2 rounded-xl font-bold text-xs">
+          <button id="btn-endless" class="cartoon-btn flex-1 bg-gradient-to-r from-indigo-600 to-purple-700 text-white py-2 rounded-xl font-extrabold text-xs">
+            ♾️ Endless Siege
+          </button>
+          <button id="btn-close-levels" class="hidden cartoon-btn bg-gray-200 text-[#292f22] px-2.5 py-2 rounded-xl font-bold text-xs">
             Resume
           </button>
         </div>
@@ -467,6 +479,54 @@
       <div class="flex gap-2.5">
         <button id="btn-next-level" class="cartoon-btn bg-gradient-to-b from-amber-300 to-orange-400 text-[#292f22] px-5 py-2 rounded-2xl font-extrabold text-sm">▶ Next Level</button>
         <button id="btn-win-levels" class="cartoon-btn bg-white text-[#292f22] px-4 py-2 rounded-2xl font-extrabold text-sm">🗺️ Levels</button>
+      </div>
+    </div>
+
+    <!-- ROGUELITE SLOP CRAWLER: CLASS SELECT MODAL -->
+    <div id="modal-crawler-class" class="hidden absolute inset-0 z-50 bg-black/85 backdrop-blur-xs flex items-center justify-center p-3">
+      <div class="cartoon-border bg-gradient-to-b from-stone-900 to-slate-950 text-white w-full max-w-[400px] rounded-3xl p-4 flex flex-col gap-2.5 max-h-[92%] overflow-y-auto">
+        <div class="flex items-center justify-between">
+          <div>
+            <div class="text-[10px] font-black text-amber-300 tracking-widest uppercase">ROGUELITE RPG MODE</div>
+            <h2 class="text-lg font-black text-white text-outline">⚔️ SLOP CRAWLER</h2>
+          </div>
+          <button id="btn-close-crawler-class" class="cartoon-btn bg-rose-500 text-white px-2.5 py-1 rounded-xl font-extrabold text-xs">✕</button>
+        </div>
+        <p class="text-[11px] text-slate-300 font-semibold leading-snug">Conquer 6 escalating floors! Keep your critters, collect stackable Relics, and brave Mystery Shrines. Choose your starter class:</p>
+        <div id="crawler-class-list" class="flex flex-col gap-2"></div>
+      </div>
+    </div>
+
+    <!-- ROGUELITE SLOP CRAWLER: FLOOR MAP & RELIC BAR MODAL -->
+    <div id="modal-crawler-map" class="hidden absolute inset-0 z-50 bg-black/85 backdrop-blur-xs flex items-center justify-center p-3">
+      <div class="cartoon-border bg-gradient-to-b from-slate-900 to-indigo-950 text-white w-full max-w-[400px] rounded-3xl p-4 flex flex-col gap-2.5 max-h-[92%] overflow-y-auto">
+        <div class="flex items-center justify-between">
+          <div>
+            <div id="crawler-map-sub" class="text-[10px] font-black text-amber-300 uppercase">FLOOR 1 / 6 • BLADE BERSERKER</div>
+            <h2 class="text-lg font-black text-white text-outline">🧭 CHOOSE YOUR PATH</h2>
+          </div>
+          <button id="btn-crawler-quit" class="cartoon-btn bg-rose-600 text-white px-2 py-1 rounded-xl font-extrabold text-[10px]">Abandon</button>
+        </div>
+        <div class="bg-white/10 rounded-xl p-2 flex items-center justify-between text-[11px] font-bold">
+          <span id="crawler-map-hp">❤️❤️❤️</span>
+          <span id="crawler-map-squad">🐾 1 Critter</span>
+          <span id="crawler-map-relics-count">🏺 0 Relics</span>
+        </div>
+        <div id="crawler-relic-strip" class="flex flex-wrap gap-1"></div>
+        <div id="crawler-node-list" class="flex flex-col gap-2 mt-1"></div>
+      </div>
+    </div>
+
+    <!-- ROGUELITE SLOP CRAWLER: MYSTERY SHRINE MODAL -->
+    <div id="modal-crawler-shrine" class="hidden absolute inset-0 z-50 bg-black/85 backdrop-blur-xs flex items-center justify-center p-3">
+      <div class="cartoon-border bg-gradient-to-b from-purple-950 to-slate-950 text-white w-full max-w-[390px] rounded-3xl p-4 flex flex-col gap-2.5">
+        <div class="text-center">
+          <div class="text-4xl mb-1">⛩️</div>
+          <div class="text-[10px] font-black text-fuchsia-300 tracking-widest uppercase">MYSTERY SHRINE</div>
+          <h2 id="shrine-title" class="text-lg font-black text-amber-300 text-outline">Altar of Viscous Fate</h2>
+          <p id="shrine-desc" class="text-[11px] text-purple-200 font-semibold mt-0.5">The ancient slop whispers a bargain...</p>
+        </div>
+        <div id="shrine-choices" class="flex flex-col gap-2 mt-1"></div>
       </div>
     </div>
 
@@ -586,27 +646,50 @@
       const r = profile(angle);
       return { x: 0.5 + r * Math.cos(angle), y: 0.5 + r * Math.sin(angle) };
     })]));
+    function makeSplineTrack(ctrl) {
+      return makeTrack(t => {
+        const index = Math.min(ctrl.length - 2, Math.floor(t * (ctrl.length - 1)));
+        const local = t * (ctrl.length - 1) - index;
+        const points = [
+          ctrl[Math.max(0, index - 1)], ctrl[index],
+          ctrl[index + 1], ctrl[Math.min(ctrl.length - 1, index + 2)]
+        ];
+        const axis = k => {
+          const [a, b, c, d] = points.map(point => point[k]);
+          return b + 0.5 * local * (c - a + local * (2 * a - 5 * b + 4 * c - d + local * (3 * (b - c) + d - a)));
+        };
+        return { x: axis(0), y: axis(1) };
+      });
+    }
     const switchback = [
       [0.105, 0.295], [0.252, 0.145], [0.456, 0.080], [0.644, 0.150], [0.800, 0.130],
       [0.907, 0.298], [0.891, 0.482], [0.920, 0.660], [0.772, 0.839], [0.574, 0.896],
       [0.372, 0.887], [0.230, 0.776], [0.112, 0.698], [0.079, 0.524]
     ];
-    trackPoints.switchback = makeTrack(t => {
-      const index = Math.min(switchback.length - 2, Math.floor(t * (switchback.length - 1)));
-      const local = t * (switchback.length - 1) - index;
-      const points = [
-        switchback[Math.max(0, index - 1)], switchback[index],
-        switchback[index + 1], switchback[Math.min(switchback.length - 1, index + 2)]
-      ];
-      const axis = k => {
-        const [a, b, c, d] = points.map(point => point[k]);
-        return b + 0.5 * local * (c - a + local * (2 * a - 5 * b + 4 * c - d + local * (3 * (b - c) + d - a)));
-      };
-      return { x: axis(0), y: axis(1) };
-    });
+    const highway = [
+      [0.080, 0.140], [0.280, 0.105], [0.520, 0.100], [0.760, 0.115], [0.905, 0.210],
+      [0.915, 0.430], [0.910, 0.680], [0.855, 0.865], [0.640, 0.905], [0.380, 0.905],
+      [0.140, 0.865], [0.085, 0.680], [0.090, 0.440]
+    ];
+    const hairpin = [
+      [0.085, 0.180], [0.300, 0.100], [0.600, 0.095], [0.885, 0.165], [0.915, 0.340],
+      [0.720, 0.380], [0.420, 0.370], [0.115, 0.425], [0.095, 0.610], [0.360, 0.655],
+      [0.700, 0.655], [0.905, 0.750], [0.770, 0.905], [0.450, 0.910], [0.140, 0.870]
+    ];
+    const labyrinth = [
+      [0.090, 0.260], [0.220, 0.105], [0.480, 0.085], [0.760, 0.105], [0.915, 0.230],
+      [0.905, 0.460], [0.760, 0.490], [0.785, 0.680], [0.905, 0.800], [0.700, 0.915],
+      [0.460, 0.895], [0.260, 0.910], [0.095, 0.805], [0.105, 0.595], [0.245, 0.520],
+      [0.105, 0.415]
+    ];
+    trackPoints.switchback = makeSplineTrack(switchback);
+    trackPoints.highway = makeSplineTrack(highway);
+    trackPoints.hairpin = makeSplineTrack(hairpin);
+    trackPoints.labyrinth = makeSplineTrack(labyrinth);
 
+    const OPEN_TRACKS = new Set(['switchback', 'highway', 'hairpin', 'labyrinth']);
     const getTrack = id => trackPoints[id] ?? trackPoints.circle;
-    const openTrack = id => id === 'switchback';
+    const openTrack = id => OPEN_TRACKS.has(id);
     const wrap = value => value - Math.floor(value);
 
     function enemyPosition(progress, track = 'circle', lane = 0) {
@@ -1107,6 +1190,9 @@
       mutateWin() { [330, 440, 554, 659, 880, 1108].forEach((f, i) => tone(f, 'sawtooth', 0.14, 0.075, f * 1.1, i * 0.05)); },
       mutateFail() { tone(280, 'sawtooth', 0.15, 0.09, 130, 0); tone(170, 'sawtooth', 0.22, 0.09, 75, 0.15); },
       hurt() { tone(140, 'sawtooth', 0.2, 0.12, 60); },
+      parry() { tone(980, 'triangle', 0.08, 0.12, 1680, 0); tone(1480, 'sine', 0.18, 0.11, 2240, 0.04); },
+      dash() { tone(320, 'sine', 0.12, 0.085, 860, 0); tone(640, 'triangle', 0.09, 0.06, 1180, 0.04); },
+      weakCrit() { tone(740, 'square', 0.05, 0.075, 1480, 0); tone(1180, 'sine', 0.1, 0.085, 1760, 0.03); },
       win() { [523, 659, 784, 1046].forEach((f, i) => tone(f, 'triangle', 0.18, 0.1, null, i * 0.08)); }
     };
   })();
@@ -1154,6 +1240,88 @@
     { icon: '💀', name: 'Giant Slayer',     desc: '+45% damage to Bosses, Titans & Shields',    apply: s => { s.mods.bossMult = +(s.mods.bossMult + 0.45).toFixed(2); } }
   ];
 
+  const CRAWLER_CLASSES = [
+    {
+      id: 'berserker', icon: '⚔️', name: 'Blade Berserker',
+      cls: 'from-rose-700 to-orange-700',
+      desc: 'Starts with Lv.2 Critter • +25% ATK • +20% Spin • +1.5s Kinetic Dash surge',
+      setup: s => {
+        s.mods.atkMult = +(s.mods.atkMult + 0.25).toFixed(2);
+        s.mods.spinSpd = +(s.mods.spinSpd + 0.20).toFixed(2);
+        s.mods.dashBonusDur += 1.5;
+        spawnCritterOnPad(1, 2, null);
+      }
+    },
+    {
+      id: 'gunner', icon: '🔫', name: 'Gunner Tactician',
+      cls: 'from-sky-700 to-indigo-700',
+      desc: 'Starts with Gatling + Shotgun Critters • +30% Gun Power • Gun Eggs always active',
+      setup: s => {
+        s.mods.gunMult = +(s.mods.gunMult + 0.30).toFixed(2);
+        spawnCritterOnPad(1, 1, 'gatling');
+        spawnCritterOnPad(7, 1, 'shotgun');
+      }
+    },
+    {
+      id: 'alchemist', icon: '🧪', name: 'Egg Alchemist',
+      cls: 'from-emerald-700 to-teal-700',
+      desc: 'Starts with Lv.1 Critter + 2 Hatch Bubbles • +50% Egg DMG • +8⚡ per Egg • Heal ❤️ every 8 Eggs',
+      setup: s => {
+        s.mods.eggDmgMult = +(s.mods.eggDmgMult + 0.50).toFixed(2);
+        s.mods.eggEnergyBonus += 8;
+        s.mods.eggHealEvery = 8;
+        spawnCritterOnPad(1, 1, null);
+        for (let i = 0; i < 2; i++) {
+          const pos = getBubblePos(i);
+          s.bubbles.push({ id: nextId++, tier: 1, gun: null, x: pos.x, y: pos.y });
+        }
+      }
+    }
+  ];
+
+  const CRAWLER_RELICS = [
+    { id: 'vamp_fang',   icon: '🧛', name: 'Vampiric Fang',   desc: 'Restore +1 ❤️ after every 25 Slop kills',            apply: s => { s.mods.vampKills = s.mods.vampKills ? Math.max(12, s.mods.vampKills - 5) : 25; } },
+    { id: 'kin_boots',   icon: '👟', name: 'Kinetic Boots',   desc: 'Kinetic Dash triggers at half distance + 1.5s longer', apply: s => { s.mods.dashThreshold = Math.max(45, s.mods.dashThreshold - 45); s.mods.dashBonusDur += 1.5; } },
+    { id: 'mir_buckler', icon: '🛡️', name: 'Mirror Buckler',  desc: 'Blade Parry CD -40% & reflects 2x Boss HP',          apply: s => { s.mods.parryCDMult = +(s.mods.parryCDMult * 0.6).toFixed(2); s.mods.parryReflectMult = +(s.mods.parryReflectMult + 1.0).toFixed(2); } },
+    { id: 'gold_egg',    icon: '🥚', name: 'Golden Egg Idol', desc: 'Amber Eggs spawn +1 bonus Hatch Bubble & +15 💎',    apply: s => { s.mods.amberExtraBubble = true; s.gems += 15; } },
+    { id: 'cryo_core',   icon: '❄️', name: 'Cryo Core',       desc: 'Every 4th blade hit chills enemies for 1.8s',        apply: s => { s.mods.cryoEvery = s.mods.cryoEvery ? Math.max(2, s.mods.cryoEvery - 1) : 4; } },
+    { id: 'oc_chip',     icon: '⚙️', name: 'Overclock Chip',  desc: '+25% Blade Spin Speed & +25% Gun Fire Rate',         apply: s => { s.mods.spinSpd = +(s.mods.spinSpd + 0.25).toFixed(2); s.mods.gunMult = +(s.mods.gunMult + 0.25).toFixed(2); } },
+    { id: 'weak_lens',   icon: '🎯', name: 'Weakpoint Lens',  desc: 'Weakpoint Arc +40% wider & deals 3.2x Crit damage',  apply: s => { s.mods.weakArcBonus += 0.28; s.mods.weakMult = +(s.mods.weakMult + 0.7).toFixed(2); } },
+    { id: 'chain_coil',  icon: '⚡', name: 'Tesla Coil Relic',desc: '+2 Chain Lightning jumps on every blade slice',      apply: s => { s.mods.chainLv += 2; } },
+    { id: 'cleaver',     icon: '🪓', name: 'Heavy Cleaver',   desc: '+40% Attack Damage & +14% Blade Reach',              apply: s => { s.mods.atkMult = +(s.mods.atkMult + 0.4).toFixed(2); s.mods.reach = +(s.mods.reach + 0.14).toFixed(2); } },
+    { id: 'twin_blades', icon: '🗡️', name: 'Phantom Twin',    desc: '+1 Extra Spinning Blade on ALL critters!',           apply: s => { s.mods.extraBlade += 1; } }
+  ];
+
+  const CRAWLER_SHRINES = [
+    {
+      title: 'Blood Slop Altar',
+      desc: 'Sacrifice vitality for overwhelming blade fury, or cleanse your wounds.',
+      options: [
+        { icon: '🩸', label: 'Blood Pact (-1 ❤️ → +1 Blade & +35% ATK)', cls: 'from-rose-700 to-red-900', run: s => { if (s.hearts > 1) s.hearts -= 1; s.mods.extraBlade += 1; s.mods.atkMult = +(s.mods.atkMult + 0.35).toFixed(2); return '🩸 +1 Blade & +35% ATK!'; } },
+        { icon: '💧', label: 'Spring of Slop (Full ❤️ + 80 💎)',          cls: 'from-emerald-600 to-teal-700', run: s => { s.hearts = 3; s.gems += 80; saveProgress(); return '💚 Full Hearts +80 💎!'; } },
+        { icon: '🚶', label: 'Walk Away Safely (+25 ⚡)',                 cls: 'from-slate-700 to-slate-800', run: s => { s.energy += 25; return '⚡ +25 Energy!'; } }
+      ]
+    },
+    {
+      title: 'Cursed Anvil of Sloprax',
+      desc: 'Forge a champion critter at the cost of stronger foes ahead.',
+      options: [
+        { icon: '🔨', label: 'Forge Champion (Top Critter +1 Lv, Foes +20% HP)', cls: 'from-amber-600 to-orange-800', run: s => { const top = s.critters.reduce((b, c) => (!b || c.level > b.level ? c : b), null); if (top && top.level < 6) top.level += 1; s.crawler.enemyHpMult = +(s.crawler.enemyHpMult + 0.2).toFixed(2); return '🔨 Champion Forged!'; } },
+        { icon: '🔫', label: 'Armory Blessing (Random Gun on a Critter)',        cls: 'from-sky-600 to-indigo-700', run: s => { const noGun = s.critters.find(c => !c.gun) || s.critters[0]; const guns = Object.keys(GUN_TYPES); if (noGun) noGun.gun = guns[Math.floor(Math.random()*guns.length)]; return '🔫 Gun Equipped!'; } },
+        { icon: '🏺', label: 'Claim Random Relic',                               cls: 'from-purple-600 to-fuchsia-800', run: s => { const r = CRAWLER_RELICS[Math.floor(Math.random()*CRAWLER_RELICS.length)]; r.apply(s); s.crawler.relics.push(r); return `🏺 Got ${r.name}!`; } }
+      ]
+    },
+    {
+      title: 'Idol of the Slop Whale',
+      desc: 'Spin the cursed idol for a massive power spike—or pay a gem tribute.',
+      options: [
+        { icon: '🎰', label: 'Gamble Idol (60% Lv.4 Critter / 40% -1 ❤️)', cls: 'from-fuchsia-700 to-purple-900', run: s => { if (Math.random() < 0.6) { const p = getFreePadId(); if (p !== -1) spawnCritterOnPad(p, 4, null); return '🎉 Jackpot! Lv.4 Glop-Lord!'; } else { if (s.hearts > 1) s.hearts -= 1; return '💀 Cursed! -1 Heart!'; } } },
+        { icon: '💎', label: 'Golden Tribute (+120 💎 & +30 ⚡)',          cls: 'from-amber-500 to-yellow-700', run: s => { s.gems += 120; s.energy += 30; saveProgress(); return '💎 +120 Gems & +30 ⚡!'; } },
+        { icon: '🛡️', label: 'Parry Training (Parry CD -35%)',             cls: 'from-cyan-600 to-blue-800', run: s => { s.mods.parryCDMult = +(s.mods.parryCDMult * 0.65).toFixed(2); return '🛡️ Parry Mastery!'; } }
+      ]
+    }
+  ];
+
   const CRITTER_TIERS = {
     1: { name: 'Slop Sprout',   blades: 1, dmg: 2,  reach: 78,  speed: 3.8, form: null },
     2: { name: 'Goo-Chomper',   blades: 2, dmg: 4,  reach: 84,  speed: 4.2, form: null },
@@ -1179,6 +1347,14 @@
       { id: 'lava',    name: 'Molten Lava',      icon: '🔥', cost: 350 },
       { id: 'plasma',  name: 'Cyber Plasma',     icon: '⚡', cost: 400 },
       { id: 'gold',    name: 'Solid Gold Whale', icon: '💛', cost: 800 }
+    ],
+    auras: [
+      { id: 'none',    name: 'No Aura',          icon: '🚫', cost: 0 },
+      { id: 'emerald', name: 'Slop Glow',        icon: '💚', cost: 250 },
+      { id: 'flame',   name: 'Inferno Ring',     icon: '🔥', cost: 350 },
+      { id: 'frost',   name: 'Cryo Halo',        icon: '❄️', cost: 350 },
+      { id: 'void',    name: 'Void Vortex',      icon: '🌀', cost: 500 },
+      { id: 'prism',   name: 'Prismatic Whale',  icon: '✨', cost: 750 }
     ],
     vans: [
       { id: 'classic', name: 'Vintage Classic',     icon: '🚐', cost: 0 },
@@ -1216,7 +1392,17 @@
     { id: 17, world: 3, track: 'clover',     name: 'Meteor Caldera',      mech: 'Falling Meteor Strikes!',    desc: 'Flaming meteors rain onto occupied pads + Twin Titans!', boss: 'Caldera Slop Titan',bossType: 'colossus', flags: { ice: true, guns: ['gatling','shotgun','railgun','rocket','sniper'], titans: ['smash','laser'], meteors: true } },
     { id: 18, world: 2, track: 'gourd',      name: "Dreadlord's Gourd",   mech: 'Vampiric Reinforcements',    desc: 'Healers + Splitters + Devourers surge together!', boss: 'Vampiric Sloplord', bossType: 'devourer', flags: { ice: true, guns: ['gatling','shotgun','railgun','rocket','sniper'], titans: ['smash','laser','chomp'], healers: true, splitters: true } },
     { id: 19, world: 4, track: 'switchback', name: 'Armory Overdrive',    mech: 'Mega Gun-Egg Surge',         desc: 'Rapid-fire Gun Eggs flood the road against a Triple Titan Siege!', boss: 'Tri-Titan Slop',    bossType: 'colossus', flags: { ice: true, guns: ['gatling','shotgun','railgun','rocket','sniper'], titans: ['smash','laser','chomp'], gunSurge: true, overclockPads: [5, 10, 15] } },
-    { id: 20, world: 5, track: 'circle',     name: 'Apocalypse Slop Core',mech: 'OVERLORD SLOPBOSS!',         desc: 'Pad-Smash, Sweep-Laser & Meteor Rain combined! Survive or Pay-to-Win!', boss: 'OVERLORD SLOPBOSS', bossType: 'overlord', flags: { ice: true, guns: ['gatling','shotgun','railgun','rocket','sniper'], titans: ['smash','laser','chomp'], meteors: true, gunSurge: true, overclockPads: [0, 10, 20] } }
+    { id: 20, world: 5, track: 'circle',     name: 'Apocalypse Slop Core',mech: 'OVERLORD SLOPBOSS!',         desc: 'Pad-Smash, Sweep-Laser & Meteor Rain combined! Survive or Pay-to-Win!', boss: 'OVERLORD SLOPBOSS', bossType: 'overlord', flags: { ice: true, guns: ['gatling','shotgun','railgun','rocket','sniper'], titans: ['smash','laser','chomp'], meteors: true, gunSurge: true, overclockPads: [0, 10, 20] } },
+    { id: 21, world: 0, track: 'highway',    name: 'Slopway Express',     mech: 'Linear Highway Track!',      desc: 'High-speed linear Highway! Use Kinetic Dash & Blade Parry to hold the exit gate!', boss: 'Highway Slop Warden', bossType: 'titan', flags: { ice: true, guns: ['gatling','shotgun','railgun','rocket','sniper'], titans: ['smash','laser'], warp: true, overclockPads: [1, 10, 19] } },
+    { id: 22, world: 1, track: 'hairpin',    name: 'Amber Hairpin',       mech: 'Double-Dip Hairpin Turns',   desc: 'Tight S-bend Hairpin lets center critters slice the train twice! Watch for Healers.', boss: 'Hairpin Slop Matron', bossType: 'healer', flags: { ice: true, guns: ['gatling','shotgun','railgun','rocket','sniper'], titans: ['smash','chomp'], healers: true, shields: true } },
+    { id: 23, world: 2, track: 'labyrinth',  name: 'Coral Labyrinth',     mech: 'Winding Labyrinth Maze',     desc: 'Twisting Labyrinth with Bomb Egg surges and Splitter Slimes!', boss: 'Minotaur Slop', bossType: 'devourer', flags: { ice: true, guns: ['gatling','shotgun','railgun','rocket','sniper'], titans: ['smash','chomp'], bombSurge: true, splitters: true } },
+    { id: 24, world: 3, track: 'highway',    name: 'Molten Turnpike',     mech: 'Meteor Highway Siege',       desc: 'Meteors rain onto the Highway while Shield Slop guards Colossus Sweepers!', boss: 'Turnpike Colossus', bossType: 'colossus', flags: { ice: true, guns: ['gatling','shotgun','railgun','rocket','sniper'], titans: ['smash','laser'], shields: true, meteors: true, overclockPads: [5, 15] } },
+    { id: 25, world: 4, track: 'hairpin',    name: 'Glacier Hairpin',     mech: 'Blizzard + Weakpoint Boss',  desc: 'Freezing gusts lock pads while Cryo Titans march the Hairpin. Hit Weakpoint Crits!', boss: 'Glacier Slop Emperor', bossType: 'overlord', flags: { ice: true, guns: ['gatling','shotgun','railgun','rocket','sniper'], titans: ['smash','laser','chomp'], blizzard: true, shields: true } },
+    { id: 26, world: 5, track: 'labyrinth',  name: 'Moonstone Maze',      mech: 'Gun-Egg Overdrive Maze',     desc: 'Relentless Gun Eggs flood the Moonstone Labyrinth against Vampiric swarms.', boss: 'Lunar Dread-Slop', bossType: 'devourer', flags: { ice: true, guns: ['gatling','shotgun','railgun','rocket','sniper'], titans: ['laser','chomp'], gunSurge: true, healers: true, warp: true } },
+    { id: 27, world: 3, track: 'switchback', name: 'Inferno Switchback',  mech: 'Triple Hazard Gauntlet',     desc: 'Meteors, Splitters & Devourers! Double-tap critters to Blade Parry & reflect Boss HP!', boss: 'Inferno Slop King', bossType: 'overlord', flags: { ice: true, guns: ['gatling','shotgun','railgun','rocket','sniper'], titans: ['smash','laser','chomp'], meteors: true, splitters: true, overclockPads: [0, 10, 20] } },
+    { id: 28, world: 4, track: 'highway',    name: 'Hyper-Zero Highway',  mech: 'Blizzard Nitro Rush',        desc: 'Blizzard freezes meet Nitro Haste on the Highway. Kinetic Dash to reposition fast!', boss: 'Cryo-Nitro Colossus', bossType: 'colossus', flags: { ice: true, guns: ['gatling','shotgun','railgun','rocket','sniper'], titans: ['smash','laser','chomp'], blizzard: true, warp: true, bombSurge: true } },
+    { id: 29, world: 5, track: 'hairpin',    name: 'Abyssal Hairpin',     mech: 'Elite Titan Armada',         desc: 'Shields, Healers, Splitters & Meteors collide in the ultimate Hairpin endurance test!', boss: 'Abyssal Devourer', bossType: 'overlord', flags: { ice: true, guns: ['gatling','shotgun','railgun','rocket','sniper'], titans: ['smash','laser','chomp'], shields: true, healers: true, splitters: true, meteors: true, gunSurge: true } },
+    { id: 30, world: 5, track: 'labyrinth',  name: 'OMEGA SLOP LABYRINTH',mech: 'FINAL OMEGA OVERLORD!',      desc: 'Level 30 Finale! Every hazard & enemy type in the Labyrinth. Master Parry, Dash & Weakpoints!', boss: 'OMEGA SLOP OVERLORD', bossType: 'overlord', flags: { ice: true, guns: ['gatling','shotgun','railgun','rocket','sniper'], titans: ['smash','laser','chomp'], shields: true, healers: true, splitters: true, meteors: true, blizzard: true, gunSurge: true, overclockPads: [0, 5, 10, 15, 20] } }
   ];
 
   // =========================================================================
@@ -1232,6 +1418,7 @@
     levelIdx: 0,
     endless: false,
     endlessWave: 1,
+    crawler: { active: false, floor: 1, maxFloors: 6, classId: null, className: '', relics: [], enemyHpMult: 1.0, nodeType: 'combat', track: 'circle' },
     difficulty: 'tight',
     speedMult: 1,
     hearts: 3,
@@ -1266,10 +1453,16 @@
     prdFails: 0,
     shakeTime: 0,
     shakeAmp: 0,
+    lastTapId: null,
+    lastTapAt: 0,
     mods: {
       atkMult: 1.0, spinSpd: 1.0, reach: 1.0, chainLv: 0,
       extraBlade: 0, gunMult: 1.0, critChance: 0,
-      recoilBonus: 0, eggDmgMult: 1.0, eggSlow: 0, bossMult: 1.0
+      recoilBonus: 0, eggDmgMult: 1.0, eggSlow: 0, bossMult: 1.0,
+      parryReflectMult: 1.0, parryCDMult: 1.0, dashBonusDur: 0,
+      dashThreshold: 110, weakMult: 2.5, weakArcBonus: 0,
+      vampKills: 0, killCount: 0, cryoEvery: 0, bladeHitCount: 0,
+      eggEnergyBonus: 0, eggHealEvery: 0, amberExtraBubble: false
     },
     critters: [],
     frozenObjs: [],
@@ -1287,8 +1480,8 @@
     tutorialDone: false, adsRemoved: false,
     premiumPass: false, passXP: 0, claimedFree: [], claimedPrem: [],
     cosmetics: {
-      unlocked: { hats: ['none'], blades: ['classic'], vans: ['classic'] },
-      equipped: { hat: 'none', blade: 'classic', van: 'classic' }
+      unlocked: { hats: ['none'], blades: ['classic'], auras: ['none'], vans: ['classic'] },
+      equipped: { hat: 'none', blade: 'classic', aura: 'none', van: 'classic' }
     }
   };
   try {
@@ -1296,7 +1489,9 @@
     if (saved) {
       const parsed = JSON.parse(saved);
       progress = { ...progress, ...parsed };
-      if (!progress.cosmetics) progress.cosmetics = { unlocked: { hats: ['none'], blades: ['classic'], vans: ['classic'] }, equipped: { hat: 'none', blade: 'classic', van: 'classic' } };
+      if (!progress.cosmetics) progress.cosmetics = { unlocked: { hats: ['none'], blades: ['classic'], auras: ['none'], vans: ['classic'] }, equipped: { hat: 'none', blade: 'classic', aura: 'none', van: 'classic' } };
+      if (!progress.cosmetics.unlocked.auras) progress.cosmetics.unlocked.auras = ['none'];
+      if (!progress.cosmetics.equipped.aura) progress.cosmetics.equipped.aura = 'none';
       if (typeof progress.gems === 'number') state.gems = progress.gems;
     }
   } catch (e) {}
@@ -1316,8 +1511,35 @@
     el.textContent = msg; el.classList.remove('hidden');
     clearTimeout(toastTimer); toastTimer = setTimeout(() => el.classList.add('hidden'), 2300);
   }
-  function currentLevel() { return state.endless ? LEVELS[(state.endlessWave - 1) % LEVELS.length] : LEVELS[state.levelIdx]; }
-  function effectiveStage() { return state.endless ? (15 + state.endlessWave * 2) : (state.levelIdx + 1); }
+  function currentLevel() {
+    if (state.crawler.active) {
+      const f = state.crawler.floor;
+      const isBossFloor = f === 3 || f === state.crawler.maxFloors;
+      const isElite = state.crawler.nodeType === 'elite';
+      return {
+        id: 100 + f,
+        world: (f - 1) % themes.length,
+        track: state.crawler.track || 'circle',
+        name: `Crawler Floor ${f}`,
+        mech: isBossFloor ? 'Floor Boss Encounter' : isElite ? 'Elite Swarm' : 'Crawler Skirmish',
+        desc: 'Survive the floor to claim a Relic!',
+        boss: f === state.crawler.maxFloors ? 'CRAWLER SLOP EMPEROR' : (f === 3 ? 'CRAWLER MID-TITAN' : 'Floor Warden'),
+        bossType: f === state.crawler.maxFloors ? 'overlord' : (f >= 4 ? 'colossus' : 'titan'),
+        flags: {
+          ice: f >= 2,
+          guns: state.crawler.classId === 'gunner' || f >= 2 ? ['gatling','shotgun','railgun','rocket','sniper'] : ['gatling','shotgun'],
+          titans: f >= 3 || isElite ? ['smash','laser','chomp'] : ['smash'],
+          shields: f >= 3, healers: f >= 4, splitters: f >= 5, meteors: f >= 5,
+          overclockPads: f % 2 === 0 ? [5, 15] : [10]
+        }
+      };
+    }
+    return state.endless ? LEVELS[(state.endlessWave - 1) % LEVELS.length] : LEVELS[state.levelIdx];
+  }
+  function effectiveStage() {
+    if (state.crawler.active) return Math.round((3 + state.crawler.floor * 3.5) * (state.crawler.nodeType === 'elite' ? 1.25 : 1.0));
+    return state.endless ? (15 + state.endlessWave * 2) : (state.levelIdx + 1);
+  }
 
   function estimatePlayerDPS() {
     let dps = 0;
@@ -1346,6 +1568,7 @@
   // 6. LEVEL STARTUP & ZUMA-TRAIN BUILDER
   // =========================================================================
   function openLevel(idx, isEndless = false) {
+    state.crawler.active = false;
     state.levelIdx = idx; state.endless = isEndless; state.endlessWave = 1;
     hideAllModals();
     const lvl = currentLevel();
@@ -1375,7 +1598,14 @@
     state.eggs = []; state.bubbles = []; state.selectedBubbleId = null;
     state.trails = []; state.shells = []; state.hazards = [];
     state.eggSpawnTimer = currentLevel().flags.gunSurge ? 2.4 : 3.2;
-    state.mods = { atkMult: 1.0, spinSpd: 1.0, reach: 1.0, chainLv: 0, extraBlade: 0, gunMult: 1.0, critChance: 0, recoilBonus: 0, eggDmgMult: 1.0, eggSlow: 0, bossMult: 1.0 };
+    state.mods = {
+      atkMult: 1.0, spinSpd: 1.0, reach: 1.0, chainLv: 0, extraBlade: 0, gunMult: 1.0, critChance: 0,
+      recoilBonus: 0, eggDmgMult: 1.0, eggSlow: 0, bossMult: 1.0,
+      parryReflectMult: 1.0, parryCDMult: 1.0, dashBonusDur: 0,
+      dashThreshold: 110, weakMult: 2.5, weakArcBonus: 0,
+      vampKills: 0, killCount: 0, cryoEvery: 0, bladeHitCount: 0,
+      eggEnergyBonus: 0, eggHealEvery: 0, amberExtraBubble: false
+    };
     state.critters = []; state.train = []; state.frozenObjs = [];
     state.projectiles = []; state.beams = []; state.rings = []; state.particles = []; state.popups = [];
     state.drag = null;
@@ -1424,7 +1654,8 @@
   function buildSpawnQueue() {
     const lvl = currentLevel(), stg = effectiveStage(), diff = DIFF_PRESETS[state.difficulty];
     const count = Math.min(130, 42 + stg * 4);
-    const swarmBase = Math.max(2, Math.round((2.4 + Math.pow(stg, 1.38) * 0.72) * diff.hpMult));
+    const crawlerMult = state.crawler.active ? (state.crawler.enemyHpMult || 1.0) : 1.0;
+    const swarmBase = Math.max(2, Math.round((2.4 + Math.pow(stg, 1.38) * 0.72) * diff.hpMult * crawlerMult));
     const q = [];
     const bossIndex = Math.max(6, Math.floor(count * 0.24));
     const titanCount = lvl.flags.titans ? Math.min(4, 1 + Math.floor(stg / 5)) : 0;
@@ -1456,7 +1687,11 @@
   function pushNextFromQueue(initialProg = 0.01) {
     if (state.spawnQueue.length === 0) return false;
     const bp = state.spawnQueue.shift();
-    const enemy = { id: nextId++, ...bp, progress: initialProg, slowTimer: 0, hitFlash: 0, jiggle: 0 };
+    const enemy = {
+      id: nextId++, ...bp, progress: initialProg, slowTimer: 0, hitFlash: 0, jiggle: 0,
+      weakAngle: (bp.isBoss || bp.isTitan) ? Math.random() * TAU : null,
+      weakSpeed: (bp.isBoss || bp.isTitan) ? ((Math.random() < 0.5 ? 1 : -1) * 1.15) : 0
+    };
     state.train.unshift(enemy);
     if (enemy.isBoss && !state.bossSpawned) {
       state.bossSpawned = true; AudioEngine.titanAlarm();
@@ -1471,7 +1706,8 @@
     const c = {
       id: nextId++, padId, level, gun, gunBonus: 1.0,
       angle: Math.random() * TAU, bladeHits: [],
-      fireCD: 0.4, frozenTimer: 0, x: pt.x, y: pt.y, placed: true, animPop: 1.0
+      fireCD: 0.4, frozenTimer: 0, parryTimer: 0, parryCD: 0, dashTimer: 0,
+      x: pt.x, y: pt.y, placed: true, animPop: 1.0
     };
     state.critters.push(c);
     return c;
@@ -1541,7 +1777,20 @@
     const dockPos = getBubblePos(bubbleIdx);
     state.trails.push({ from: { x, y }, to: dockPos, tier, since: state.time, reverse: true });
     state.bubbles.push({ id: nextId++, tier, gun: egg.gun || null, x: dockPos.x, y: dockPos.y });
-    if (egg.kind === 'amber') { state.energy += 12; state.gems += 5; saveProgress(); }
+    if (state.mods.eggEnergyBonus > 0) state.energy += state.mods.eggEnergyBonus;
+    if (state.mods.eggHealEvery > 0 && state.eggsCracked % state.mods.eggHealEvery === 0 && state.hearts < 3) {
+      state.hearts = Math.min(3, state.hearts + 1);
+      spawnPopup(x, y - 24, '🧪 +1 ❤️!', '#4ade80', 14);
+    }
+    if (egg.kind === 'amber') {
+      state.energy += 12; state.gems += 5; saveProgress();
+      if (state.mods.amberExtraBubble) {
+        const idx2 = state.bubbles.length;
+        const p2 = getBubblePos(idx2);
+        state.bubbles.push({ id: nextId++, tier, gun: null, x: p2.x, y: p2.y });
+        spawnPopup(x, y - 26, '🥚 BONUS BUBBLE!', '#fde047', 13);
+      }
+    }
   }
 
   function deployBubbleToPad(bubble, padId) {
@@ -1739,6 +1988,57 @@
     state.popups.push({ x, y, text, color, size, life: 0.78, maxLife: 0.78 });
   }
 
+  function angleDiff(a, b) {
+    let d = (a - b) % TAU;
+    if (d > Math.PI) d -= TAU;
+    if (d < -Math.PI) d += TAU;
+    return d;
+  }
+
+  function isWeakpointHit(enemy, ex, ey, attackerX, attackerY) {
+    if (enemy.weakAngle === null || enemy.weakAngle === undefined) return false;
+    const hitAng = Math.atan2(attackerY - ey, attackerX - ex);
+    const tol = 0.55 + (state.mods.weakArcBonus || 0);
+    return Math.abs(angleDiff(hitAng, enemy.weakAngle)) <= tol;
+  }
+
+  function triggerBladeParry(c) {
+    if (!c || !c.placed || c.parryCD > 0) return false;
+    c.parryTimer = 0.45;
+    c.parryCD = Math.max(0.7, 2.2 * (state.mods.parryCDMult || 1));
+    c.animPop = 1.2;
+    AudioEngine.parry();
+    state.rings.push({ x: c.x, y: c.y, r: 10, maxR: 58, color: '#38bdf8', life: 0.34 });
+    spawnBurst(c.x, c.y, '#7dd3fc', 12);
+
+    const lvl = currentLevel();
+    let cancelled = 0;
+    for (let i = state.hazards.length - 1; i >= 0; i--) {
+      const h = state.hazards[i];
+      if (h.padId === c.padId || Math.hypot(h.x - c.x, h.y - c.y) <= 50) {
+        state.hazards.splice(i, 1);
+        cancelled++;
+      }
+    }
+
+    if (cancelled > 0) {
+      triggerShake(0.2, 6);
+      spawnPopup(c.x, c.y - 26, '⚔️ PERFECT PARRY!', '#38bdf8', 15);
+      const boss = state.train.find(e => e.isBoss) || state.train.find(e => e.isTitan) || state.train[state.train.length - 1];
+      if (boss) {
+        const bp = toWorld(trackGeometry.enemyPosition(boss.progress, lvl.track));
+        const reflectDmg = Math.max(35, Math.round(boss.maxHp * 0.12 * cancelled * (state.mods.parryReflectMult || 1)));
+        state.beams.push({ x1: c.x, y1: c.y, x2: bp.x, y2: bp.y, color: '#38bdf8', life: 0.25, width: 6 });
+        state.rings.push({ x: bp.x, y: bp.y, r: 8, maxR: 54, color: '#fbbf24', life: 0.3 });
+        applyDamageToEnemy(boss, reflectDmg, bp.x, bp.y, false, true);
+        spawnPopup(bp.x, bp.y - 28, `🛡️ REFLECT -${reflectDmg}!`, '#38bdf8', 14);
+      }
+    } else {
+      spawnPopup(c.x, c.y - 22, '🛡️ PARRY STANCE', '#7dd3fc', 12);
+    }
+    return true;
+  }
+
   function update(dt) {
     if (state.mode !== 'playing') return;
     const step = dt * state.speedMult;
@@ -1785,7 +2085,9 @@
     updateProjectilesAndFX(lvl, step, dt);
 
     if (state.spawnQueue.length === 0 && state.train.length === 0) {
-      if (state.endless) {
+      if (state.crawler.active) {
+        handleCrawlerFloorClear();
+      } else if (state.endless) {
         state.endlessWave++; state.bossSpawned = false; state.gems += 20; progress.passXP = (progress.passXP || 0) + 3; saveProgress();
         rebuildTerrain();
         setupMapAndQueue(); document.getElementById('boss-hp-container').classList.add('hidden');
@@ -1816,6 +2118,13 @@
         if (e.isBoss) { state.gems += 15; saveProgress(); spawnPopup(pos.x, pos.y - 26, '+15 💎 BOSS!', '#e879f9', 14); }
         spawnBurst(pos.x, pos.y, e.isBoss ? '#ef4444' : '#9ad552', e.isBoss ? 20 : 7);
         AudioEngine.popKill(state.pullCombo);
+        if (state.mods.vampKills > 0) {
+          state.mods.killCount = (state.mods.killCount || 0) + 1;
+          if (state.mods.killCount % state.mods.vampKills === 0 && state.hearts < 3) {
+            state.hearts = Math.min(3, state.hearts + 1);
+            spawnPopup(pos.x, pos.y - 24, '🧛 +1 ❤️!', '#4ade80', 14);
+          }
+        }
 
         if (e.isSplitter) {
           for (let s = 0; s < 3; s++) {
@@ -1852,6 +2161,7 @@
       if (e.hitFlash > 0) e.hitFlash -= dt;
       if (e.jiggle > 0) e.jiggle = Math.max(0, e.jiggle - dt * 8);
       if (e.slowTimer > 0) e.slowTimer -= step;
+      if (e.weakAngle !== null && e.weakAngle !== undefined) e.weakAngle = (e.weakAngle + e.weakSpeed * step) % TAU;
 
       if (e.isHealer) {
         e.healCD -= step;
@@ -1940,8 +2250,21 @@
           const c = state.critters[ci];
           const isDragged = state.drag && state.drag.type === 'critter' && state.drag.id === c.id;
           if (!isDragged && c.placed && c.padId === h.padId) {
-            state.critters.splice(ci, 1); wiped = true; AudioEngine.wipeout();
-            spawnPopup(h.x, h.y - 20, '💀 WIPED OUT!', '#f43f5e', 15);
+            if (c.parryTimer > 0) {
+              AudioEngine.parry();
+              spawnPopup(h.x, h.y - 22, '⚔️ PARRIED!', '#38bdf8', 15);
+              const lvl = currentLevel();
+              const boss = state.train.find(e => e.isBoss) || state.train.find(e => e.isTitan) || state.train[state.train.length - 1];
+              if (boss) {
+                const bp = toWorld(trackGeometry.enemyPosition(boss.progress, lvl.track));
+                const reflectDmg = Math.max(35, Math.round(boss.maxHp * 0.12 * (state.mods.parryReflectMult || 1)));
+                state.beams.push({ x1: c.x, y1: c.y, x2: bp.x, y2: bp.y, color: '#38bdf8', life: 0.25, width: 6 });
+                applyDamageToEnemy(boss, reflectDmg, bp.x, bp.y, false, true);
+              }
+            } else {
+              state.critters.splice(ci, 1); wiped = true; AudioEngine.wipeout();
+              spawnPopup(h.x, h.y - 20, '💀 WIPED OUT!', '#f43f5e', 15);
+            }
           }
         }
         if (!wiped) { AudioEngine.dodge(); spawnPopup(h.x, h.y - 16, '⚡ DODGED!', '#38bdf8', 14); }
@@ -1956,6 +2279,9 @@
 
     for (const c of state.critters) {
       if (c.animPop > 0) c.animPop = Math.max(0, c.animPop - dt * 3.5);
+      if (c.parryTimer > 0) c.parryTimer = Math.max(0, c.parryTimer - dt);
+      if (c.parryCD > 0) c.parryCD = Math.max(0, c.parryCD - dt);
+      if (c.dashTimer > 0) c.dashTimer = Math.max(0, c.dashTimer - step);
       if (c.frozenTimer > 0) { c.frozenTimer -= step; continue; }
       const isDragged = state.drag && state.drag.type === 'critter' && state.drag.id === c.id;
       if (!c.placed || isDragged) continue;
@@ -1966,7 +2292,8 @@
       const reach = tier.reach * state.mods.reach;
 
       while (c.bladeHits.length < bladeCount) c.bladeHits.push(new Map());
-      const deltaAngle = tier.speed * state.mods.spinSpd * hyperSpin * (ocMult > 1 ? 1.3 : 1.0) * step;
+      const dashSpin = c.dashTimer > 0 ? 1.85 : 1.0;
+      const deltaAngle = tier.speed * state.mods.spinSpd * hyperSpin * dashSpin * (ocMult > 1 ? 1.3 : 1.0) * step;
       c.angle += deltaAngle;
 
       for (let b = 0; b < bladeCount; b++) {
@@ -1984,13 +2311,24 @@
           if (distToSegment(pos.x, pos.y, c.x, c.y, tipX, tipY) <= e.radius + 7) {
             hitMap.set(e.id, 0);
             let dmg = tier.dmg * state.mods.atkMult * ocMult * (state.trainFreezeTimer > 0 ? 1.5 : 1);
-            const isCrit = Math.random() < state.mods.critChance;
-            if (isCrit) dmg *= 2;
+            const isWeak = isWeakpointHit(e, pos.x, pos.y, c.x, c.y);
+            const isCrit = isWeak || Math.random() < state.mods.critChance;
+            if (isWeak) dmg *= (state.mods.weakMult || 2.5);
+            else if (isCrit) dmg *= 2;
             if (e.isBoss || e.isTitan || e.shield) dmg *= state.mods.bossMult;
             if (e.shield) dmg *= 0.45;
             dmg = Math.max(1, Math.round(dmg));
-            AudioEngine.slice(); spawnBurst(pos.x, pos.y, '#fef08a', 2);
-            applyDamageToEnemy(e, dmg, pos.x, pos.y, false, isCrit || c.level === 6);
+            state.mods.bladeHitCount = (state.mods.bladeHitCount || 0) + 1;
+            const applyCryo = state.mods.cryoEvery > 0 && (state.mods.bladeHitCount % state.mods.cryoEvery === 0);
+            if (isWeak) {
+              AudioEngine.weakCrit(); spawnBurst(pos.x, pos.y, '#fbbf24', 7);
+              e.hp -= dmg; e.hitFlash = 0.12; e.jiggle = 1.2;
+              if (applyCryo) e.slowTimer = Math.max(e.slowTimer, 1.8);
+              spawnPopup(pos.x, pos.y - e.radius - 12, `🎯 WEAK -${dmg}!`, '#fde047', 14);
+            } else {
+              AudioEngine.slice(); spawnBurst(pos.x, pos.y, '#fef08a', 2);
+              applyDamageToEnemy(e, dmg, pos.x, pos.y, applyCryo, isCrit || c.level === 6);
+            }
             if (state.mods.chainLv > 0 || c.level === 6) triggerChainLightning(lvl, pos.x, pos.y, e.id, Math.max(1, Math.round(dmg * 0.5)), state.mods.chainLv + (c.level === 6 ? 2 : 0));
           }
         }
@@ -2133,6 +2471,188 @@
   }
 
   // =========================================================================
+  // 9B. ROGUELITE SLOP CRAWLER ENGINE (CLASSES, RELICS, SHRINES, FLOOR MAP)
+  // =========================================================================
+  function openCrawlerClassSelect() {
+    hideAllModals();
+    state.mode = 'paused';
+    const list = document.getElementById('crawler-class-list');
+    list.innerHTML = '';
+    CRAWLER_CLASSES.forEach(cls => {
+      const btn = document.createElement('button');
+      btn.className = `cartoon-btn bg-gradient-to-r ${cls.cls} text-white rounded-2xl p-3 flex items-center gap-3 text-left`;
+      btn.innerHTML = `<div class="text-3xl shrink-0">${cls.icon}</div><div class="flex-1"><div class="font-black text-sm">${cls.name}</div><div class="text-[11px] text-white/90 font-semibold leading-snug mt-0.5">${cls.desc}</div></div>`;
+      btn.addEventListener('click', () => startCrawlerRun(cls));
+      list.appendChild(btn);
+    });
+    document.getElementById('modal-crawler-class').classList.remove('hidden');
+  }
+
+  function startCrawlerRun(cls) {
+    hideAllModals();
+    state.endless = false;
+    state.crawler = {
+      active: true, floor: 1, maxFloors: 6,
+      classId: cls.id, className: cls.name,
+      relics: [], enemyHpMult: 1.0, nodeType: 'combat', track: 'circle'
+    };
+    initLevelState();
+    state.critters = [];
+    state.bubbles = [];
+    cls.setup(state);
+    state.energy = 24;
+    AudioEngine.merge();
+    openCrawlerMap();
+  }
+
+  function openCrawlerMap() {
+    hideAllModals();
+    state.mode = 'paused';
+    const cr = state.crawler;
+    document.getElementById('crawler-map-sub').textContent = `FLOOR ${cr.floor} / ${cr.maxFloors} • ${cr.className.toUpperCase()}`;
+    document.getElementById('crawler-map-hp').textContent = '❤️'.repeat(state.hearts) + '🖤'.repeat(3 - state.hearts);
+    document.getElementById('crawler-map-squad').textContent = `🐾 ${state.critters.length} Critters`;
+    document.getElementById('crawler-map-relics-count').textContent = `🏺 ${cr.relics.length} Relics`;
+
+    const strip = document.getElementById('crawler-relic-strip');
+    strip.innerHTML = cr.relics.length
+      ? cr.relics.map(r => `<span class="bg-amber-300/20 border border-amber-300/50 text-amber-200 px-1.5 py-0.5 rounded-lg text-[10px] font-bold">${r.icon} ${r.name}</span>`).join('')
+      : '<span class="text-[10px] text-slate-400 italic">No relics yet — clear a floor or visit a Vault!</span>';
+
+    const tracks = ['circle', 'oval', 'gourd', 'square', 'clover', 'slalom', 'switchback', 'highway', 'hairpin', 'labyrinth'];
+    const pickTrack = () => tracks[Math.floor(Math.random() * tracks.length)];
+    const nodes = [];
+    if (cr.floor === cr.maxFloors) {
+      nodes.push({ type: 'boss', icon: '👑', title: 'FINAL BOSS: CRAWLER SLOP EMPEROR', desc: 'Defeat the Emperor on the Labyrinth to win the run (+200 💎)!', cls: 'from-rose-700 to-purple-900', track: 'labyrinth' });
+    } else if (cr.floor === 3) {
+      nodes.push({ type: 'boss', icon: '💀', title: 'MID-BOSS: CRAWLER TITAN', desc: 'High-stakes boss wave! Rewards a guaranteed Rare Relic + 40 💎.', cls: 'from-red-700 to-amber-800', track: 'hairpin' });
+    } else {
+      nodes.push({ type: 'combat', icon: '⚔️', title: 'Slop Skirmish', desc: 'Standard wave • Clear to pick 1 of 3 Relics', cls: 'from-emerald-700 to-teal-800', track: pickTrack() });
+      nodes.push({ type: 'elite',  icon: '🦖', title: 'Elite Titan Ambush', desc: 'Tougher wave (+25%) • Rewards Relic + 35 💎 & +25 ⚡', cls: 'from-orange-700 to-rose-800', track: pickTrack() });
+      if (cr.floor >= 2) {
+        nodes.push({ type: 'shrine', icon: '⛩️', title: 'Mystery Shrine', desc: 'Risk/reward event — no combat, instant bargain!', cls: 'from-purple-700 to-fuchsia-900', track: pickTrack() });
+      } else {
+        nodes.push({ type: 'vault', icon: '🎁', title: 'Relic Supply Vault', desc: 'Free Relic draft + 20 ⚡ before heading deeper!', cls: 'from-amber-600 to-yellow-800', track: pickTrack() });
+      }
+    }
+
+    const list = document.getElementById('crawler-node-list');
+    list.innerHTML = '';
+    nodes.forEach(n => {
+      const btn = document.createElement('button');
+      btn.className = `cartoon-btn bg-gradient-to-r ${n.cls} text-white rounded-2xl p-3 flex items-center gap-3 text-left`;
+      btn.innerHTML = `<div class="text-3xl shrink-0">${n.icon}</div><div class="flex-1"><div class="font-black text-sm">${n.title}</div><div class="text-[11px] text-white/90 font-semibold leading-snug">${n.desc}</div></div>`;
+      btn.addEventListener('click', () => enterCrawlerNode(n));
+      list.appendChild(btn);
+    });
+    document.getElementById('modal-crawler-map').classList.remove('hidden');
+  }
+
+  function enterCrawlerNode(node) {
+    hideAllModals();
+    state.crawler.nodeType = node.type;
+    state.crawler.track = node.track;
+    if (node.type === 'shrine') {
+      openCrawlerShrine();
+      return;
+    }
+    if (node.type === 'vault') {
+      state.energy += 20;
+      openRelicDraft(() => {
+        state.crawler.floor += 1;
+        openCrawlerMap();
+      });
+      return;
+    }
+    rebuildTerrain();
+    state.bossSpawned = false;
+    state.eggs = []; state.trails = []; state.shells = []; state.hazards = [];
+    state.projectiles = []; state.beams = []; state.rings = []; state.particles = []; state.popups = [];
+    state.trainFreezeTimer = 0; state.trainStunTimer = 0; state.draftTimer = 32;
+    setupMapAndQueue();
+    document.getElementById('boss-hp-container').classList.add('hidden');
+    document.getElementById('danger-vignette').classList.add('hidden');
+    state.mode = 'playing';
+    updateHUD();
+    spawnPopup(CX, CY, `⚔️ FLOOR ${state.crawler.floor}!`, '#fde047', 18);
+  }
+
+  function openCrawlerShrine() {
+    state.mode = 'paused';
+    const sh = CRAWLER_SHRINES[Math.floor(Math.random() * CRAWLER_SHRINES.length)];
+    document.getElementById('shrine-title').textContent = sh.title;
+    document.getElementById('shrine-desc').textContent = sh.desc;
+    const boxEl = document.getElementById('shrine-choices');
+    boxEl.innerHTML = '';
+    sh.options.forEach(opt => {
+      const btn = document.createElement('button');
+      btn.className = `cartoon-btn bg-gradient-to-r ${opt.cls} text-white rounded-2xl p-2.5 flex items-center gap-2.5 text-left`;
+      btn.innerHTML = `<div class="text-2xl shrink-0">${opt.icon}</div><div class="font-extrabold text-xs leading-snug">${opt.label}</div>`;
+      btn.addEventListener('click', () => {
+        const msg = opt.run(state);
+        AudioEngine.mutateWin();
+        showToast(msg);
+        document.getElementById('modal-crawler-shrine').classList.add('hidden');
+        state.crawler.floor += 1;
+        openCrawlerMap();
+      });
+      boxEl.appendChild(btn);
+    });
+    document.getElementById('modal-crawler-shrine').classList.remove('hidden');
+  }
+
+  function openRelicDraft(onDone) {
+    state.mode = 'modal';
+    document.getElementById('choice-eyebrow').textContent = `CRAWLER FLOOR ${state.crawler.floor} REWARD`;
+    document.getElementById('choice-title').textContent = '🏺 Choose a Relic';
+    document.getElementById('choice-sub').textContent = 'Relics stack for the entire Slop Crawler run!';
+    const picks = [...CRAWLER_RELICS].sort(() => Math.random() - 0.5).slice(0, 3);
+    const container = document.getElementById('choice-cards');
+    container.innerHTML = '';
+    picks.forEach(r => {
+      const btn = document.createElement('button');
+      btn.className = 'cartoon-btn bg-gradient-to-r from-amber-50 to-amber-100 text-[#292f22] rounded-2xl p-2.5 flex items-center gap-3 text-left';
+      btn.innerHTML = `<div class="w-11 h-11 rounded-xl bg-amber-300/80 border-2 border-[#292f22] flex items-center justify-center text-2xl shrink-0">${r.icon}</div><div class="flex-1"><div class="font-extrabold text-sm">${r.name}</div><div class="text-[11px] text-slate-700 font-semibold leading-snug">${r.desc}</div></div>`;
+      btn.addEventListener('click', () => {
+        r.apply(state);
+        state.crawler.relics.push(r);
+        AudioEngine.merge();
+        document.getElementById('modal-choice').classList.add('hidden');
+        updateHUD();
+        onDone();
+      });
+      container.appendChild(btn);
+    });
+    document.getElementById('modal-choice').classList.remove('hidden');
+  }
+
+  function handleCrawlerFloorClear() {
+    AudioEngine.win();
+    document.getElementById('danger-vignette').classList.add('hidden');
+    if (state.crawler.nodeType === 'elite') { state.gems += 35; state.energy += 25; }
+    else if (state.crawler.nodeType === 'boss') { state.gems += 40; }
+    progress.passXP = (progress.passXP || 0) + 3;
+    saveProgress();
+
+    if (state.crawler.floor >= state.crawler.maxFloors) {
+      state.mode = 'win';
+      state.gems += 200;
+      progress.passXP = (progress.passXP || 0) + 12;
+      saveProgress();
+      document.getElementById('win-stars').textContent = '👑🏆👑';
+      document.getElementById('win-subtext').textContent = `SLOP CRAWLER CONQUERED (${state.crawler.className})! +200 💎 Gems`;
+      document.getElementById('btn-next-level').textContent = '⚔️ New Crawler Run';
+      document.getElementById('modal-win').classList.remove('hidden');
+      return;
+    }
+
+    openRelicDraft(() => {
+      state.crawler.floor += 1;
+      openCrawlerMap();
+    });
+  }
+
+  // =========================================================================
   // 10. LIVE CANVAS RENDERER (440 x 760 PORTRAIT)
   // =========================================================================
   function render() {
@@ -2252,12 +2772,60 @@
         ctx.font = '11px sans-serif'; ctx.textAlign = 'center'; ctx.fillText('✚', x, y + 4);
       }
       if (e.isBoss || e.isTitan) {
+        if (e.weakAngle !== null && e.weakAngle !== undefined) {
+          const arcSpan = 0.55 + (state.mods.weakArcBonus || 0);
+          ctx.save();
+          ctx.beginPath();
+          ctx.arc(x, y, r + 4.5, e.weakAngle - arcSpan, e.weakAngle + arcSpan);
+          ctx.strokeStyle = '#fde047';
+          ctx.lineWidth = 4.2;
+          ctx.stroke();
+          ctx.beginPath();
+          ctx.arc(x, y, r + 4.5, e.weakAngle - arcSpan * 0.6, e.weakAngle + arcSpan * 0.6);
+          ctx.strokeStyle = '#ef4444';
+          ctx.lineWidth = 2;
+          ctx.stroke();
+          ctx.restore();
+        }
         ctx.font = e.isBoss ? '15px sans-serif' : '12px sans-serif';
         ctx.textAlign = 'center';
         ctx.fillText(e.isBoss ? '👑' : '🦖', x, y - r - 12);
       }
       label(ctx, formatNumber(Math.max(1, Math.ceil(e.hp))), x, y - r - 4, e.isBoss ? 13 : 11, e.isBoss ? '#fde047' : '#fffde2', '#292f22');
     }
+  }
+
+  function drawCritterAura(ctx, x, y, auraId, time) {
+    if (!auraId || auraId === 'none') return;
+    ctx.save();
+    ctx.translate(x, y + 6);
+    const pulse = state.reducedMotion ? 0 : Math.sin(time * 5) * 2.2;
+    if (auraId === 'emerald') {
+      ov(ctx, 0, 0, 24 + pulse, 11 + pulse * 0.4, 'rgba(74,222,128,0.22)', '#4ade80', 1.6);
+    } else if (auraId === 'flame') {
+      ov(ctx, 0, 0, 25 + pulse, 12 + pulse * 0.4, 'rgba(251,146,60,0.26)', '#f97316', 1.8);
+      ov(ctx, 0, 0, 18 - pulse * 0.5, 8, 'rgba(253,224,71,0.35)');
+    } else if (auraId === 'frost') {
+      ov(ctx, 0, 0, 24 + pulse, 11 + pulse * 0.4, 'rgba(125,211,252,0.25)', '#38bdf8', 1.8);
+      if (!state.reducedMotion) {
+        const a = time * 2.2;
+        star(ctx, Math.cos(a) * 22, Math.sin(a) * 10, 4, '#e0f2fe');
+        star(ctx, Math.cos(a + Math.PI) * 22, Math.sin(a + Math.PI) * 10, 4, '#7dd3fc');
+      }
+    } else if (auraId === 'void') {
+      ov(ctx, 0, 0, 26 + pulse, 12 + pulse * 0.4, 'rgba(139,92,246,0.28)', '#a855f7', 2);
+      ov(ctx, 0, 0, 14, 6, 'rgba(15,23,42,0.55)', '#c084fc', 1.2);
+    } else if (auraId === 'prism') {
+      const hue = (time * 180) % 360;
+      ov(ctx, 0, 0, 26 + pulse, 12 + pulse * 0.4, `hsla(${hue},95%,60%,0.26)`, `hsl(${hue},95%,65%)`, 2.2);
+      if (!state.reducedMotion) {
+        for (let k = 0; k < 3; k++) {
+          const a = time * 2.6 + (k * TAU) / 3;
+          star(ctx, Math.cos(a) * 24, Math.sin(a) * 11, 3.8, `hsl(${(hue + k * 90) % 360},95%,75%)`);
+        }
+      }
+    }
+    ctx.restore();
   }
 
   function drawCritterHat(ctx, x, y, hatId) {
@@ -2324,12 +2892,19 @@
       ctx.restore();
 
       const pop = 1 + Math.sin(c.animPop * Math.PI) * 0.18;
+      if (c.placed && !isDragged) drawCritterAura(ctx, x, y, progress.cosmetics.equipped.aura, state.time);
       pet(ctx, x, y + 6, Math.min(3, c.level), tier.form, 0.72 * pop, state.reducedMotion ? 0 : state.time, 1);
       drawCritterHat(ctx, x, y, progress.cosmetics.equipped.hat);
 
       if (c.gun) {
         ctx.font = '13px sans-serif'; ctx.textAlign = 'center';
         ctx.fillText(GUN_TYPES[c.gun].icon, x + 15, y + 12);
+      }
+      if (c.parryTimer > 0) {
+        ov(ctx, x, y, 29, 29, 'rgba(56,189,248,0.22)', '#38bdf8', 3);
+      }
+      if (c.dashTimer > 0) {
+        ov(ctx, x, y, 25, 25, 'rgba(250,204,21,0.16)', '#fde047', 2);
       }
       label(ctx, c.level === 6 ? 'MAX' : c.level, x, y - 22, 12, c.level === 6 ? '#fbbf24' : '#fffde2', '#292f22');
     }
@@ -2398,11 +2973,20 @@
       state.selectedBubbleId = null;
     }
 
-    // 3. Check Critters on pads
+    // 3. Check Critters on pads (with Double-Tap Blade Parry detection)
     for (const c of state.critters) {
       if (Math.hypot(c.x - pos.x, c.y - pos.y) < 26) {
+        const now = performance.now();
+        if (state.lastTapId === c.id && (now - state.lastTapAt) < 300) {
+          state.lastTapId = null;
+          state.lastTapAt = 0;
+          triggerBladeParry(c);
+          return;
+        }
+        state.lastTapId = c.id;
+        state.lastTapAt = now;
         c.placed = false;
-        state.drag = { type: 'critter', id: c.id, x: pos.x, y: pos.y, origPadId: c.padId, hoverPadId: c.padId };
+        state.drag = { type: 'critter', id: c.id, x: pos.x, y: pos.y, startX: c.x, startY: c.y, origPadId: c.padId, hoverPadId: c.padId };
         return;
       }
     }
@@ -2429,7 +3013,16 @@
           const occ = state.critters.find(c => c.padId === targetPad && c.id !== dragged.id);
           const pt = toWorld(trackGeometry.slots[targetPad]);
           if (!occ) {
+            const dragDist = Math.hypot(pt.x - d.startX, pt.y - d.startY);
             dragged.padId = targetPad; dragged.x = pt.x; dragged.y = pt.y; dragged.placed = true;
+            if (dragDist >= (state.mods.dashThreshold || 110)) {
+              dragged.dashTimer = 2.6 + (state.mods.dashBonusDur || 0);
+              dragged.bladeHits.forEach(m => m.clear());
+              AudioEngine.dash();
+              state.beams.push({ x1: d.startX, y1: d.startY, x2: pt.x, y2: pt.y, color: '#fde047', life: 0.24, width: 6 });
+              spawnBurst(pt.x, pt.y, '#fde047', 10);
+              spawnPopup(pt.x, pt.y - 24, '💨 KINETIC DASH!', '#fde047', 13);
+            }
             if (state.tutorialStep === 1 && targetPad !== 10) setTutorialStep(2);
           } else if (occ.level === dragged.level && occ.level < 5) {
             occ.level += 1; occ.animPop = 1.3;
@@ -2441,9 +3034,17 @@
             if (state.tutorialStep === 4) setTutorialStep(5);
             if (occ.level >= 4) openEvolutionModal();
           } else {
+            const dragDist = Math.hypot(pt.x - d.startX, pt.y - d.startY);
             const old = dragged.padId, oldPt = toWorld(trackGeometry.slots[old]);
             dragged.padId = targetPad; dragged.x = pt.x; dragged.y = pt.y; dragged.placed = true;
             occ.padId = old; occ.x = oldPt.x; occ.y = oldPt.y; occ.placed = true;
+            if (dragDist >= (state.mods.dashThreshold || 110)) {
+              dragged.dashTimer = 2.6 + (state.mods.dashBonusDur || 0);
+              dragged.bladeHits.forEach(m => m.clear());
+              AudioEngine.dash();
+              state.beams.push({ x1: d.startX, y1: d.startY, x2: pt.x, y2: pt.y, color: '#fde047', life: 0.24, width: 6 });
+              spawnPopup(pt.x, pt.y - 24, '💨 KINETIC DASH!', '#fde047', 13);
+            }
           }
         } else {
           const origPt = toWorld(trackGeometry.slots[dragged.padId]);
@@ -2458,12 +3059,17 @@
   // 12. HUD, SHOP & ADMIN EVENT BINDINGS
   // =========================================================================
   function hideAllModals() {
-    ['modal-intro','modal-shop','modal-admin','modal-choice','modal-levels','modal-fail','modal-win'].forEach(id => document.getElementById(id).classList.add('hidden'));
+    ['modal-intro','modal-shop','modal-admin','modal-choice','modal-levels','modal-fail','modal-win','modal-crawler-class','modal-crawler-map','modal-crawler-shrine'].forEach(id => document.getElementById(id).classList.add('hidden'));
   }
 
   function updateHUD() {
     const lvl = currentLevel();
-    document.getElementById('hud-level').textContent = state.endless ? `♾️W${state.endlessWave}` : `Lv.${lvl.id}`;
+    document.getElementById('hud-level').textContent = state.crawler.active ? `⚔️F${state.crawler.floor}` : state.endless ? `♾️W${state.endlessWave}` : `Lv.${lvl.id}`;
+    const cBadge = document.getElementById('hud-crawler-badge');
+    if (state.crawler.active) {
+      cBadge.classList.remove('hidden');
+      cBadge.textContent = `⚔️ F${state.crawler.floor}/${state.crawler.maxFloors} • 🏺${state.crawler.relics.length}`;
+    } else cBadge.classList.add('hidden');
     document.getElementById('hud-gems').textContent = state.infiniteMoney ? '♾️' : state.gems;
     document.getElementById('shop-gem-bal').textContent = state.infiniteMoney ? '♾️' : state.gems;
     document.getElementById('hud-energy').textContent = state.infiniteMoney ? '♾️' : state.energy;
@@ -2620,6 +3226,7 @@
     };
     build('skins-hats-grid', 'hats', 'hat');
     build('skins-blades-grid', 'blades', 'blade');
+    build('skins-auras-grid', 'auras', 'aura');
     build('skins-vans-grid', 'vans', 'van');
   }
 
@@ -2641,7 +3248,7 @@
       if (ticks >= 12) {
         clearInterval(iv); gachaSpinning = false;
         const locked = [];
-        ['hats','blades','vans'].forEach(cat => COSMETICS[cat].forEach(it => {
+        ['hats','blades','auras','vans'].forEach(cat => COSMETICS[cat].forEach(it => {
           if (!progress.cosmetics.unlocked[cat].includes(it.id)) locked.push({ cat, item: it });
         }));
         if (locked.length > 0 && Math.random() < 0.65) {
@@ -2700,9 +3307,9 @@
   document.getElementById('adm-gem-10k').addEventListener('click', () => { state.gems += 10000; saveProgress(); AudioEngine.chaChing(); showToast('👑 +10,000 💎!'); updateHUD(); });
   document.getElementById('adm-gem-100k').addEventListener('click', () => { state.gems += 100000; saveProgress(); AudioEngine.chaChing(); showToast('👑 +100,000 💎!'); updateHUD(); });
   document.getElementById('adm-eng-1k').addEventListener('click', () => { state.energy += 1000; AudioEngine.chaChing(); showToast('👑 +1,000 ⚡!'); updateHUD(); });
-  document.getElementById('adm-unlock-all').addEventListener('click', () => { progress.unlocked = 20; saveProgress(); populateLevelSelect(); AudioEngine.win(); showToast('🔓 All 20 Levels Unlocked!'); });
+  document.getElementById('adm-unlock-all').addEventListener('click', () => { progress.unlocked = 30; saveProgress(); populateLevelSelect(); AudioEngine.win(); showToast('🔓 All 30 Levels Unlocked!'); });
   document.getElementById('adm-unlock-skins').addEventListener('click', () => {
-    ['hats','blades','vans'].forEach(cat => { progress.cosmetics.unlocked[cat] = COSMETICS[cat].map(i => i.id); });
+    ['hats','blades','auras','vans'].forEach(cat => { progress.cosmetics.unlocked[cat] = COSMETICS[cat].map(i => i.id); });
     saveProgress(); AudioEngine.win(); showToast('🎨 All Cosmetics Unlocked!');
   });
   document.getElementById('adm-spawn-lv5').addEventListener('click', () => {
@@ -2739,7 +3346,7 @@
   document.getElementById('btn-tut-replay').addEventListener('click', () => {
     if (state.mode === 'playing') setTutorialStep(1);
   });
-  document.getElementById('btn-unlock-all').addEventListener('click', () => { progress.unlocked = 20; saveProgress(); populateLevelSelect(); AudioEngine.win(); });
+  document.getElementById('btn-unlock-all').addEventListener('click', () => { progress.unlocked = 30; saveProgress(); populateLevelSelect(); AudioEngine.win(); });
   document.getElementById('btn-hatch').addEventListener('click', () => {
     const padId = getFreePadId();
     if ((state.infiniteMoney || state.energy >= state.hatchCost) && padId !== -1) {
@@ -2760,11 +3367,14 @@
   document.getElementById('btn-mute').addEventListener('click', e => { e.target.textContent = AudioEngine.toggleMute() ? '🔇' : '🔊'; });
   document.getElementById('btn-levels').addEventListener('click', () => { state.mode = 'paused'; populateLevelSelect(); document.getElementById('btn-close-levels').classList.remove('hidden'); document.getElementById('modal-levels').classList.remove('hidden'); });
   document.getElementById('btn-close-levels').addEventListener('click', () => { document.getElementById('modal-levels').classList.add('hidden'); state.mode = 'playing'; });
+  document.getElementById('btn-crawler').addEventListener('click', openCrawlerClassSelect);
+  document.getElementById('btn-close-crawler-class').addEventListener('click', () => { document.getElementById('modal-crawler-class').classList.add('hidden'); document.getElementById('modal-levels').classList.remove('hidden'); });
+  document.getElementById('btn-crawler-quit').addEventListener('click', () => { state.crawler.active = false; hideAllModals(); populateLevelSelect(); document.getElementById('modal-levels').classList.remove('hidden'); });
   document.getElementById('btn-endless').addEventListener('click', () => openLevel(0, true));
-  document.getElementById('btn-retry').addEventListener('click', () => openLevel(state.levelIdx, state.endless));
-  document.getElementById('btn-fail-levels').addEventListener('click', () => { hideAllModals(); populateLevelSelect(); document.getElementById('modal-levels').classList.remove('hidden'); });
-  document.getElementById('btn-win-levels').addEventListener('click', () => { hideAllModals(); populateLevelSelect(); document.getElementById('modal-levels').classList.remove('hidden'); });
-  document.getElementById('btn-next-level').addEventListener('click', () => { if (state.levelIdx >= LEVELS.length - 1) openLevel(0, true); else openLevel(state.levelIdx + 1, false); });
+  document.getElementById('btn-retry').addEventListener('click', () => { if (state.crawler.active) openCrawlerClassSelect(); else openLevel(state.levelIdx, state.endless); });
+  document.getElementById('btn-fail-levels').addEventListener('click', () => { state.crawler.active = false; hideAllModals(); populateLevelSelect(); document.getElementById('modal-levels').classList.remove('hidden'); });
+  document.getElementById('btn-win-levels').addEventListener('click', () => { state.crawler.active = false; hideAllModals(); populateLevelSelect(); document.getElementById('modal-levels').classList.remove('hidden'); });
+  document.getElementById('btn-next-level').addEventListener('click', () => { if (state.crawler.active) openCrawlerClassSelect(); else if (state.levelIdx >= LEVELS.length - 1) openLevel(0, true); else openLevel(state.levelIdx + 1, false); });
 
   let lastTime = 0;
   function loop(ts) {
